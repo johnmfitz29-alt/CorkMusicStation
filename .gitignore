@@ -1,1 +1,4 @@
 source/
+
+# The printed card is remade from print/card.html by print/make-card.ps1.
+print/card.pdf
