@@ -449,4 +449,4 @@ The owner moved the registration of `corkmusicstation.com` from Network Solution
 
 The empty GitHub wiki was switched off the same day, at the owner's request. Forking cannot be switched off for a public repository on a personal account, and a copy cannot change this repository or the website.
 
-Still open: DMARC is still `p=quarantine` (due to become `p=reject`).
+Later the same day, DMARC was moved to `p=reject`, confirmed at two resolvers. The owner also added one CAA record, `0 issue "letsencrypt.org"`. Cloudflare answers with its own certificate companies added automatically (`letsencrypt.org`, `pki.goog`, `ssl.com`, `digicert.com` and `comodoca.com`, for single and wildcard certificates), so Universal SSL can still renew. `www` has no CAA record of its own and is covered by the domain's.
