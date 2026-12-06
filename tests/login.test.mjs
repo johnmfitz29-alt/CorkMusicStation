@@ -124,7 +124,8 @@ test("every handler checks the login first (R59)", () => {
   const files = [...handlers(path.join(root, "functions/api")), ...handlers(path.join(root, "functions/admin"))];
   assert.ok(files.length > 0);
   for (const file of files) {
-    const text = fs.readFileSync(file, "utf8");
+    // Windows line endings are read as plain ones, so the check means the same on every computer.
+    const text = fs.readFileSync(file, "utf8").replace(/\r\n/g, "\n");
     const found = [...text.matchAll(/export\s+(?:async\s+)?function\s+(onRequest\w*)\s*\(context\)\s*\{\s*([^\n]*)\n\s*([^\n]*)/g)];
     assert.ok(found.length > 0, `${file} has no handler in the expected form`);
     assert.ok(!/export\s+const\s+onRequest/.test(text), `${file} exports a handler in an unchecked form`);
