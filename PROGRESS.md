@@ -1,10 +1,36 @@
 # Cork Music Station rebuild: progress
 
-Last updated 8 November 2026. Stages 3 and 4 are done locally. `site/` is built and tested on this computer, waiting for the owner's review. Nothing has been published.
+Last updated 6 December 2026. The new site and the updating app are live at https://corkmusicstation.com/. Everything below the "Decisions" heading is kept as the record of how it got here.
 
-## Finished
+## Where things stand
 
-**Stage 1: copy of the current site**
+**Live on `main`** (pull requests 1 to 8, all merged):
+- The rebuilt site with its refreshed look, and the radio that keeps playing between pages.
+- The updating app at `/admin/`, behind Cloudflare Access with Google sign-in: Add Gig Poster, Add Photos, Change Schedule, Home Page Photos, Links and Undo, plus Get Help. Every change is one commit, can be undone, and is emailed to the owner.
+- The song that is playing, shown in the on-air panel.
+- Three rounds of security testing and their fixes (`SPEC.md` sections 14, 18 and 22).
+- The printed card, `print/card.html`, and the plain line-ending rule in `.gitattributes`.
+
+**Practice copy:** the `practice` branch, at https://practice.cork-music-station.pages.dev/admin/. Its code was brought level with the live site on 6 December 2026. Its own practice data is kept apart.
+
+**Domain and email:** `corkmusicstation.com` is registered with Cloudflare (transfer lock on, paid to 30 January 2028), with DNSSEC on and a CAA record. SPF is `v=spf1 -all` and DMARC is `p=reject`. Resend sends the alert emails. The old FatCow hosting is closed.
+
+**GitHub:** rulesets block force-pushes and deletion on `main` and `practice`. Actions and the wiki are off, and secret scanning and push protection are on. Merged branches are deleted.
+
+**Where the detail is:** `SPEC.md` (requirements, test results and every decision since, by date), `SETUP-CHECKLIST.md` (accounts and settings, and section J for a lost device), `UPDATING.md` (using the app, hand changes and the desktop icon).
+
+## Still to do
+
+- **A session with the station's editor:** sign in again (the one-month login has run out), then try on the practice copy a photo straight off a phone (HEIC), a password-protected PDF, a full go of 60 photos, and two windows open at once. The app has not been used on the live site since the test change on 15 November 2026.
+- **Not tested yet:** the new look on real phones, especially iPhone Safari. Radiojar sends listeners to a plain http server, which Chrome handles but Safari may not. The two Facebook links in the gallery cannot be checked automatically.
+- **Optional:** a `security.txt` contact file.
+- **Watch:** three interview MP3s are 21.3, 23.2 and 23.3 MiB, close to Cloudflare's 25 MiB limit per file. They are within it, and a longer new one would need compressing first.
+
+`source/` is in `.gitignore`, so the copy of the old site, `manifest.csv` and `AUDIT.md` exist only on this computer.
+
+## How it was built (8 to 15 November 2026)
+
+**Stage 1: copy of the old site**
 - `source/live/` holds 631 files, about 615 MiB, in their original folder paths.
 - `source/manifest.csv` has 660 rows: 632 downloaded, 28 not. The home page has two rows for one file, which is why there are 631 files on disk.
 - The server never refused a request.
@@ -13,27 +39,13 @@ Last updated 8 November 2026. Stages 3 and 4 are done locally. `site/` is built 
 - `source/AUDIT.md` is the full report.
 - 6 pages, 24 MP3s, 375 gallery photos in 30 albums, 7 Gig Guide posters, 214 other images.
 
-**Housekeeping**
-- `CLAUDE.md` holds the standing rules.
-- Git is set up locally, with `source/` in `.gitignore`.
+**Stage 4 results, 8 November 2026:** every internal link, image and MP3 passed at both widths in Chrome. After the owner's changes: 691 files, largest 23.3 MiB. `asset-map.csv` shows where each original went. Of 632 downloaded files, 571 are used. The other 61 are 9 old pages and site files (rebuilt), 3 builder files, 21 theme graphics, 5 larger duplicates of home page slides, and 23 files the owner chose to remove.
 
-**Admin area (9 November 2026):** Stages 1 and 2 are on the `practice` branch. Stage 3 screens are built and uncommitted, tested only on this computer. See `SPEC.md` sections 9 to 13. See "Stage 1 results" in `SPEC.md`. Waiting on the owner for `TO-APPROVE.md` and `SETUP-CHECKLIST.md`. Node.js was installed with winget to run the tests (`npm test`).
+**Updating app (9 to 15 November 2026):** built in four stages, see `SPEC.md` sections 9 to 13. Node.js was installed with winget to run the tests (`npm test`).
 
-**Design refresh (15 November 2026):** the owner asked for the public look to be improved freely. Same wine-red, ivory and single font, with one brass accent added. The logo sits on a music staff in the header, the on-air panel is a bright ivory sheet, and the schedule shows times first with a one-row day bar. Gallery events show a cover photo and posters sit on their own sheets. The Listen button shows moving bars while playing. No names, times or wording changed. The admin area is untouched. Uncommitted, and the screenshots in `review/` are now out of date.
+**Design refresh (15 November 2026):** the owner asked for the public look to be improved freely. Same wine-red, ivory and single font, with one brass accent added. The logo sits on a music staff in the header, the on-air panel is a bright ivory sheet, and the schedule shows times first with a one-row day bar. Gallery events show a cover photo and posters sit on their own sheets. The Listen button shows moving bars while playing. No names, times or wording changed.
 
-**Security test (15 November 2026):** see `SPEC.md` section 14. Fixes are tested on this computer and not yet on Cloudflare.
-
-## Not finished
-
-- **Owner's review of `site/`:** not done yet. Screenshots at 390px and 1280px are in `review/`. Run `preview.ps1` to see the site at http://localhost:8321/.
-- **Stream:** the Radiojar listener address is in `site/data/config.js`. The broadcast password is not stored in this project and must never be. Full functional test passed in Chrome on 8 November 2026 with the real stream, including from an https page.
-- **Not tested yet:** real phones, especially iPhone Safari. Radiojar redirects listeners to a plain http server, which Chrome handled but Safari may treat differently, so test on an iPhone once the site is on https. The two Facebook links cannot be checked automatically.
-- **Next:** styling pass with the owner.
-- **Git:** the first full build is committed locally as `930be95`. The medium wine-red restyle and `review/style-samples/` are not committed yet. Nothing has been pushed.
-- **Stage 4 results, 8 November 2026:** every internal link, image and MP3 passed at both widths in Chrome. After the owner's changes: 691 files, largest 23.3 MiB. `asset-map.csv` shows where each original went. Of 632 downloaded files, 571 are used. The other 61 are 9 old pages and site files (rebuilt), 3 builder files, 21 theme graphics, 5 larger duplicates of home page slides, and 23 files the owner chose to remove.
-- **Nothing has been published or pushed.**
-
-`source/` is in `.gitignore`, so the copy, `manifest.csv` and `AUDIT.md` are not in git. They exist only on this computer.
+**Stream:** the Radiojar listener address is in `site/data/config.js`. The broadcast password is not stored in this project and must never be.
 
 ## Decisions made by the owner
 
