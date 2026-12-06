@@ -1,0 +1,17 @@
+# Keep plain (LF) line endings in every text file, on every computer.
+# Cloudflare builds on Linux with LF, and some checks read files line by line,
+# so a Windows copy must match what is tested and published.
+* text=auto eol=lf
+
+# Pictures, sound, fonts and icons are never touched.
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.gif binary
+*.ico binary
+*.mp3 binary
+*.woff2 binary
+*.pdf binary
+
+# The Windows preview script keeps Windows line endings.
+*.ps1 text eol=crlf
