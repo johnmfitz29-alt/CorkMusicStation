@@ -1,5 +1,6 @@
 /* The record behind Undo. Written only by the admin area. */
 window.CHANGE_LOG = [
+{"id":"chg-a127b6457e3f1d1474e87689","at":"2026-12-06T16:26:36.276Z","summary":"added 5 photos to Danny's Live Show 2026, Ballymac, December 2026","touched":["album:Danny's Live Show 2026, Ballymac, December 2026"],"undo":[{"op":"removeAlbum","album":"Danny's Live Show 2026, Ballymac, December 2026"}]},
 {"id":"chg-a7b8d4a70443dbaa85e1a1ab","at":"2026-11-15T19:27:09.932Z","summary":"undid: took down a gig poster","touched":["poster:images/posters/rui-glenn-2-copy_orig.jpg"],"undo":[{"op":"removePoster","file":"images/posters/rui-glenn-2-copy_orig.jpg"}]},
 {"id":"chg-5c482251651ab6095e3268cf","at":"2026-11-15T19:26:15.164Z","summary":"took down a gig poster","touched":["poster:images/posters/rui-glenn-2-copy_orig.jpg"],"undo":[{"op":"_posterRestore","record":{"file":"images/posters/rui-glenn-2-copy_orig.jpg","w":1080,"h":1398,"lastDate":"2026-12-31"},"index":0,"shas":{"images/posters/rui-glenn-2-copy_orig.jpg":"d8733315a6fb7ea7ea98392398c7add5fc553e02"}}]},
 {"id":"chg-caa1d8b5ea0f9b80d867f412","at":"2026-11-15T16:53:45.442Z","summary":"undid: took down a gig poster","touched":["poster:images/posters/rui-glenn-2-copy_orig.jpg"],"undo":[{"op":"removePoster","file":"images/posters/rui-glenn-2-copy_orig.jpg"}]},
