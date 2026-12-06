@@ -438,3 +438,15 @@ The owner asked for attacks not tried before. Run against the live address from 
 **Suggestions, owner's choice:** a CAA record naming the certificate authorities Cloudflare uses, and a `security.txt` contact file. Both are optional.
 
 **Not tested:** anything behind the login on the live or practice sites, because Claude has no login. These fixes have not run on Cloudflare.
+
+## 23. Domain registration moved, DNSSEC on (6 December 2026)
+
+The owner moved the registration of `corkmusicstation.com` from Network Solutions to Cloudflare, switched DNSSEC on, and closed the old FatCow hosting. Checked from outside:
+
+- The registry names Cloudflare as registrar, with the transfer lock on. The registration runs to 30 January 2028.
+- The domain is signed (one DS record, algorithm 13), and two public resolvers (Cloudflare and Google) return validated answers for the site, `www`, SPF and DMARC.
+- The site, `www`, the http-to-https redirect, the login on `/admin` and Resend's email record all still work. The certificate is valid until 13 February 2027.
+
+The empty GitHub wiki was switched off the same day, at the owner's request. Forking cannot be switched off for a public repository on a personal account, and a copy cannot change this repository or the website.
+
+Still open: DMARC is still `p=quarantine` (due to become `p=reject`).

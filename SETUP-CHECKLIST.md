@@ -81,7 +81,7 @@ With Resend (section F), also add `ALERT_FROM`, the address alerts are sent from
 ## H. Extra protections worth switching on (from the security test)
 
 - [ ] GitHub → repository Settings → Actions → General → **Disable actions**. Nothing here uses them, and it removes a way for a leaked token to run code.
-- [ ] GitHub → Settings → General → untick **Wikis** and **Allow forking** if you do not need them.
+- [x] GitHub → Settings → General → Features → untick **Wikis**. Switched off on 6 December 2026; it was empty. (Forking cannot be switched off for a public repository on a personal account, and is harmless: anyone can copy a public repository anyway, and a copy cannot change this one or the website.)
 - [ ] GitHub → your account → Password and authentication → turn on **two-factor authentication**. Do the same for Cloudflare and for both Google accounts on the allow-list.
 - [ ] Cloudflare → Zero Trust → the two Access applications → Cookie settings → set **SameSite** to **Strict** and tick **HTTP Only**.
 - [ ] After each merge to `main`, check that `https://cork-music-station.pages.dev/` sends a `content-security-policy` header, and that the radio still plays.
@@ -118,7 +118,7 @@ Leave everything Resend added (`resend._domainkey`, `send` and `rsend`), and the
 
 **4. Other switches**
 - [ ] **Web Analytics off:** Workers & Pages → cork-music-station → Metrics → Web Analytics → disable. The site's protections block its script anyway, which only fills visitors' browsers with warnings.
-- [ ] **DNSSEC:** easiest after the registration moves to Cloudflare, where it is one click under DNS → Settings. Before that it needs a record typed in at Network Solutions.
+- [x] **DNSSEC:** on, after the registration moved to Cloudflare. Confirmed from outside on 6 December 2026.
 - [ ] **SSL/TLS → Edge Certificates:** check **Always Use HTTPS** is on and **Minimum TLS Version** is 1.2. Both tested as working that way on 15 November 2026.
 - [ ] **GitHub:** delete the merged branch `admin-area-and-new-look`.
 
