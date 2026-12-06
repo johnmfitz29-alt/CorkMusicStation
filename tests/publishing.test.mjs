@@ -347,6 +347,23 @@ test("one-off changes are stored by date and undo (R21, R23)", async () => {
   assert.equal(JSON.stringify(schedule()), before);
 });
 
+test("Undo and the alert emails write one-off dates in words, the way the screens do", async () => {
+  const { describe } = await import("../functions/_lib/ops.js");
+  const { dateWords } = await import("../functions/_lib/schedule.js");
+  assert.equal(describe([{ op: "oneOffOff", date: "2026-12-08" }]), "took a show off for Tuesday 8 December 2026");
+  assert.equal(describe([{ op: "oneOffMove", date: "2027-03-28" }]), "changed a show's time for Sunday 28 March 2027");
+  assert.equal(describe([{ op: "oneOffAdd", date: "2028-02-29", presenter: "David Marks" }]), "added David Marks for Tuesday 29 February 2028");
+  // Every day for two years matches the admin screens' own wording.
+  for (let t = Date.UTC(2026, 0, 1); t < Date.UTC(2028, 0, 1); t += 86400000) {
+    const iso = new Date(t).toISOString().slice(0, 10);
+    const screens = new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-IE", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+    assert.equal(dateWords(iso), screens, iso);
+  }
+  assert.equal(dateWords("2030-02-30"), "2030-02-30");
+  const r = await go(newId(), [{ op: "oneOffOff", date: FUTURE, showId: "thu-danny-tobin-2100" }]);
+  assert.equal(r.summary, `took a show off for ${dateWords(FUTURE)}`);
+});
+
 test("one-offs are refused for past dates, impossible dates and wrong days", async () => {
   const off = async (date) => (await go(newId(), [{ op: "oneOffOff", date, showId: "thu-danny-tobin-2100" }])).code;
   assert.equal(await off("2020-01-02"), "bad_date");
