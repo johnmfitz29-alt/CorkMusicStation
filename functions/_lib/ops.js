@@ -4,7 +4,7 @@
 
 import { LINK_TYPES, cleanPageUrl } from "./links.js";
 import { badText } from "./text.js";
-import { DAYS, dateClash, hhmm, irishToday, mins, realDate, timeText, validTimes, weekdayOf, weeklyClash } from "./schedule.js";
+import { DAYS, dateClash, dateWords, hhmm, irishToday, mins, realDate, timeText, validTimes, weekdayOf, weeklyClash } from "./schedule.js";
 
 const MAX_PHOTOS = 60;
 // One change brings in at most one go of photos (each with a small copy) plus a couple of single pictures.
@@ -500,9 +500,9 @@ export function describe(ops) {
       case "weeklyMove": return "changed a show's time, every week";
       case "weeklyOff": return "took a show off, every week";
       case "weeklyAdd": return `added ${op.presenter} on ${op.day}s`;
-      case "oneOffOff": return `took a show off for ${op.date}`;
-      case "oneOffMove": return `changed a show's time for ${op.date}`;
-      case "oneOffAdd": return `added ${op.presenter} for ${op.date}`;
+      case "oneOffOff": return `took a show off for ${dateWords(op.date)}`;
+      case "oneOffMove": return `changed a show's time for ${dateWords(op.date)}`;
+      case "oneOffAdd": return `added ${op.presenter} for ${dateWords(op.date)}`;
       default: return "put back an earlier change";
     }
   }).join(", ");

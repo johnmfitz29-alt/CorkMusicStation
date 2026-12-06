@@ -52,6 +52,15 @@ export function realDate(iso) {
   return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === iso;
 }
 
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+// "Tuesday 8 December 2026", the way the admin screens write a date. Anything else is left as it is.
+export function dateWords(iso) {
+  if (!realDate(iso)) return String(iso);
+  const [y, m, d] = iso.split("-").map(Number);
+  return `${DAYS[weekdayOf(iso)]} ${d} ${MONTHS[m - 1]} ${y}`;
+}
+
 export function irishToday(now = new Date()) {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Dublin", year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
 }
