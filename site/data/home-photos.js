@@ -17,5 +17,6 @@ window.HOME_PHOTOS = [
 {"src":"images/gallery/152b7b151a749456.jpg","thumb":"images/gallery/2050f161f15a6460-t.jpg","w":1600,"h":719},
 {"src":"images/gallery/1fb28fc67aff4e58.jpg","thumb":"images/gallery/b95451a9fd0cf030-t.jpg","w":719,"h":1600},
 {"src":"images/gallery/81fcd672e2734c5f.jpg","thumb":"images/gallery/4e5452e9f6661c36-t.jpg","w":719,"h":1600},
-{"src":"images/gallery/33493d70d877f812.jpg","thumb":"images/gallery/99457f3afd2041d8-t.jpg","w":721,"h":1600}
+{"src":"images/gallery/33493d70d877f812.jpg","thumb":"images/gallery/99457f3afd2041d8-t.jpg","w":721,"h":1600},
+{"src":"images/gallery/4b3f00ac8ad08a51.jpg","thumb":"images/gallery/e1fcca10924ccaea-t.jpg","w":1054,"h":1492}
 ];
