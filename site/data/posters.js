@@ -2,7 +2,6 @@
 window.POSTERS = [
 {"file":"images/posters/sligo-1-copy.jpg","w":884,"h":1249,"lastDate":"2026-09-13"},
 {"file":"images/posters/rui-glenn-2-copy_orig.jpg","w":1080,"h":1398,"lastDate":"2026-12-31"},
-{"file":"images/posters/social-dancing-1-copy_orig.jpg","w":1080,"h":1643,"lastDate":"2026-12-05"},
 {"file":"images/posters/rui-glenn-2026-copy_orig.jpg","w":1080,"h":1400,"lastDate":"2026-10-26"},
 {"file":"images/posters/michal-commins-nov-1-copy_orig.jpg","w":1080,"h":1065,"lastDate":"2026-11-03"},
 {"file":"images/posters/pob-2026.jpg","w":877,"h":1191,"lastDate":"2026-11-15"},
