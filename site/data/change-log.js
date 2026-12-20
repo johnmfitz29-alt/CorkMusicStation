@@ -1,5 +1,6 @@
 /* The record behind Undo. Written only by the admin area. */
 window.CHANGE_LOG = [
+{"id":"chg-50a99fb1bda3e03611490b90","at":"2026-12-20T21:22:15.363Z","summary":"added a gig poster","touched":["poster:images/posters/8f12f7c6b57cc798.jpg"],"undo":[{"op":"removePoster","file":"images/posters/8f12f7c6b57cc798.jpg"}]},
 {"id":"chg-2bc375fd1b7f52926bd1e98a","at":"2026-12-20T21:21:10.606Z","summary":"added a gig poster","touched":["poster:images/posters/8beffb9f8b32b1d3.jpg"],"undo":[{"op":"removePoster","file":"images/posters/8beffb9f8b32b1d3.jpg"}]},
 {"id":"chg-fdf63f91377cff8179d6856a","at":"2026-12-20T21:19:26.343Z","summary":"added a gig poster","touched":["poster:images/posters/45442a5e81b217b5.jpg"],"undo":[{"op":"removePoster","file":"images/posters/45442a5e81b217b5.jpg"}]},
 {"id":"chg-911c21bdc0c2e3a463169bc7","at":"2026-12-19T08:59:00.407Z","summary":"took down a gig poster","touched":["poster:images/posters/6038896114a856ff.jpg"],"undo":[{"op":"_posterRestore","record":{"file":"images/posters/6038896114a856ff.jpg","w":1131,"h":1600,"lastDate":"2026-12-12"},"index":1,"shas":{"images/posters/6038896114a856ff.jpg":"6038896114a856ff95c78f28e777df0aee3d043f"}}]},
