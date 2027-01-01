@@ -1,5 +1,6 @@
 /* The record behind Undo. Written only by the admin area. */
 window.CHANGE_LOG = [
+{"id":"chg-a87deb04e77e56d7bb9f98e2","at":"2027-01-01T18:10:35.817Z","summary":"took down a gig poster","touched":["poster:images/posters/rui-glenn-2-copy_orig.jpg"],"undo":[{"op":"_posterRestore","record":{"file":"images/posters/rui-glenn-2-copy_orig.jpg","w":1080,"h":1398,"lastDate":"2026-12-31"},"index":0,"shas":{"images/posters/rui-glenn-2-copy_orig.jpg":"d8733315a6fb7ea7ea98392398c7add5fc553e02"}}]},
 {"id":"chg-ae2bd8e98aa9ee34f0ee1614","at":"2027-01-01T18:09:53.202Z","summary":"took down a gig poster","touched":["poster:images/posters/8f12f7c6b57cc798.jpg"],"undo":[{"op":"_posterRestore","record":{"file":"images/posters/8f12f7c6b57cc798.jpg","w":1248,"h":831,"lastDate":"2026-12-31"},"index":5,"shas":{"images/posters/8f12f7c6b57cc798.jpg":"8f12f7c6b57cc79801717004ab2d15034849daa5"}}]},
 {"id":"chg-50a99fb1bda3e03611490b90","at":"2026-12-20T21:22:15.363Z","summary":"added a gig poster","touched":["poster:images/posters/8f12f7c6b57cc798.jpg"],"undo":[{"op":"removePoster","file":"images/posters/8f12f7c6b57cc798.jpg"}]},
 {"id":"chg-2bc375fd1b7f52926bd1e98a","at":"2026-12-20T21:21:10.606Z","summary":"added a gig poster","touched":["poster:images/posters/8beffb9f8b32b1d3.jpg"],"undo":[{"op":"removePoster","file":"images/posters/8beffb9f8b32b1d3.jpg"}]},
